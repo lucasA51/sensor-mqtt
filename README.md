@@ -50,11 +50,11 @@ flowchart LR
 
 | Arquivo | Descrição |
 | :--- | :--- |
-| [codigo-sensor.c](file:///home/lucas/Documents/repos/sensor-mqtt/codigo-sensor.c) | Firmware em C/C++ para o ESP32 que lê o sensor ultrassônico e publica no broker MQTT. |
-| [mqtt-db.py](file:///home/lucas/Documents/repos/sensor-mqtt/mqtt-db.py) | Script Python responsável por conectar ao broker MQTT e gravar as medições no SQLite. |
-| [dashboard-node-red.json](file:///home/lucas/Documents/repos/sensor-mqtt/dashboard-node-red.json) | Fluxo exportado do Node-RED com os nós de processamento e dashboard gráfico. |
-| [link-simulação.txt](file:///home/lucas/Documents/repos/sensor-mqtt/link-simulação.txt) | Link direto para execução da simulação do circuito no Wokwi. |
-| [README.md](file:///home/lucas/Documents/repos/sensor-mqtt/README.md) | Documentação completa do projeto. |
+| [codigo-sensor.c](codigo-sensor.c) | Firmware em C/C++ para o ESP32 que lê o sensor ultrassônico e publica no broker MQTT. |
+| [mqtt-db.py](mqtt-db.py) | Script Python responsável por conectar ao broker MQTT e gravar as medições no SQLite. |
+| [dashboard-node-red.json](dashboard-node-red.json) | Fluxo exportado do Node-RED com os nós de processamento e dashboard gráfico. |
+| [link-simulação.txt](link-simula%C3%A7%C3%A3o.txt) | Link direto para execução da simulação do circuito no Wokwi. |
+| [README.md](README.md) | Documentação completa do projeto. |
 
 ---
 
@@ -71,9 +71,9 @@ flowchart LR
 
 ### 1. Simulação do Sensor no Wokwi (ESP32)
 
-1. Acesse o projeto no Wokwi pelo link contido em [link-simulação.txt](file:///home/lucas/Documents/repos/sensor-mqtt/link-simulação.txt):
+1. Acesse o projeto no Wokwi pelo link contido em [link-simulação.txt](link-simula%C3%A7%C3%A3o.txt):
    - [Simulação no Wokwi](https://wokwi.com/projects/433923339572357121)
-2. Caso deseje criar ou alterar o projeto manualmente, copie o conteúdo de [codigo-sensor.c](file:///home/lucas/Documents/repos/sensor-mqtt/codigo-sensor.c) para a aba de código (`sketch.ino`) no Wokwi.
+2. Caso deseje criar ou alterar o projeto manualmente, copie o conteúdo de [codigo-sensor.c](codigo-sensor.c) para a aba de código (`sketch.ino`) no Wokwi.
 3. Conexões de hardware utilizadas:
    - **Trig Pin**: GPIO `5`
    - **Echo Pin**: GPIO `18`
@@ -83,7 +83,7 @@ flowchart LR
 
 ### 2. Coleta e Armazenamento dos Dados (Python + SQLite)
 
-O script [mqtt-db.py](file:///home/lucas/Documents/repos/sensor-mqtt/mqtt-db.py) escuta o broker e salva as mensagens na tabela `leituras` dentro de `data/leituras.db`.
+O script [mqtt-db.py](mqtt-db.py) escuta o broker e salva as mensagens na tabela `leituras` dentro de `data/leituras.db`.
 
 1. Crie e ative um ambiente virtual (recomendado):
    ```bash
@@ -120,7 +120,7 @@ O script [mqtt-db.py](file:///home/lucas/Documents/repos/sensor-mqtt/mqtt-db.py)
    ```
 3. Abra a interface do Node-RED no navegador (geralmente em `http://localhost:1880`).
 4. Clique no menu superior direito (ícone de três linhas) > **Import**.
-5. Selecione o arquivo [dashboard-node-red.json](file:///home/lucas/Documents/repos/sensor-mqtt/dashboard-node-red.json) ou cole seu conteúdo.
+5. Selecione o arquivo [dashboard-node-red.json](dashboard-node-red.json) ou cole seu conteúdo.
 6. Clique em **Deploy** no canto superior direito.
 7. Acesse o painel de visualização em:
    ```
@@ -159,6 +159,6 @@ CREATE TABLE IF NOT EXISTS leituras (
 
 > [!IMPORTANT]
 > Certifique-se de que o mesmo broker MQTT e porta estejam configurados em todos os componentes:
-> - No firmware [codigo-sensor.c](file:///home/lucas/Documents/repos/sensor-mqtt/codigo-sensor.c#L19): `test.mosquitto.org:1883`
-> - No script Python [mqtt-db.py](file:///home/lucas/Documents/repos/sensor-mqtt/mqtt-db.py#L40): `test.mosquitto.org:1883`
-> - No fluxo Node-RED [dashboard-node-red.json](file:///home/lucas/Documents/repos/sensor-mqtt/dashboard-node-red.json): certifique-se de que o nó `mqtt-broker` esteja apontando para o mesmo servidor (`test.mosquitto.org`, porta `1883`) para receber os dados publicados pelo sensor.
+> - No firmware [codigo-sensor.c](codigo-sensor.c#L19): `test.mosquitto.org:1883`
+> - No script Python [mqtt-db.py](mqtt-db.py#L40): `test.mosquitto.org:1883`
+> - No fluxo Node-RED [dashboard-node-red.json](dashboard-node-red.json): certifique-se de que o nó `mqtt-broker` esteja apontando para o mesmo servidor (`test.mosquitto.org`, porta `1883`) para receber os dados publicados pelo sensor.
